@@ -13,7 +13,7 @@ app = Flask(__name__)
 @app.route('/actcontraseña.html')
 def act_contrasena_page():
     return render_template('actcontraseña.html')
-
+//a
 @app.route('/registro.html')
 def registro_page():
     return render_template('registro.html')
