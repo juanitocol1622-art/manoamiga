@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validar Vendedor - Paso 3</title>
+    <link rel="stylesheet" href="../static/act.contraseña.css">
+</head>
+<body>
+    <div class="contenedor-principal">
+        <h2>Validar Vendedor</h2>
+        <p>Por favor, ingresa el código de verificación que se ha enviado a tu correo electrónico.</p>
+        <form id="form-validar">
+            <label for="codigo">Código de verificación:</label>
+            <input type="text" id="codigo" name="codigo" placeholder="123456" required>
+            <button type="submit" class="boton-enviar">Verificar</button>
+            <div id="mensaje-error" style="color:#e74c3c; margin-top:8px;"></div>
+        </form>
+        <div class="enlace-volver">
+            <a href="/Vendedor.html">&larr; Volver al Panel de Vendedores</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('form-validar').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const codigo = document.getElementById('codigo').value;
+
+            fetch('/validar_codigo', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: new URLSearchParams({ codigo })
+            })
+            .then(response => response.json())
+            .then(data => {
+                const mensaje = document.getElementById('mensaje-error');
+                mensaje.textContent = data.message;
+                mensaje.style.color = data.success ? 'green' : 'red';
+
+                if (data.success) {
+                    // Redirigir al login o a otra página
+                    window.location.href = '/login.html';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('mensaje-error').textContent = 'Error inesperado.';
+            });
+        });
+    </script>
+</body>
+</html>

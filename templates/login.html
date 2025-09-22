@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión</title>
+    <link rel="stylesheet" href="../static/login.css">
+</head>
+<body>
+    <div class="contenedor-principal">
+        <a href="/" class="enlace-volver">&larr; Volver al Inicio</a>
+        <h2>Iniciar Sesión</h2>
+        <form id="form-login" method="POST" action="/login">
+            <label for="correo">Correo Electrónico:</label>
+            <input type="email" id="correo" name="correo" placeholder="correo@example.com" required>
+            <label for="contraseña">Contraseña:</label>
+            <input type="password" id="contraseña" name="contraseña" placeholder="********" required>
+            <button type="submit" class="boton-enviar">Iniciar Sesión</button>
+            <div id="mensaje-error" style="color:#e74c3c; margin-top:8px;"></div>
+        </form>
+        <p>¿Olvidaste tu contraseña? <a href="/actcontraseña.html">Recupera tu contraseña aquí</a></p>
+    </div>
+    <script src="/js/actcontraseña.js"></script>
+</body>
+</html>

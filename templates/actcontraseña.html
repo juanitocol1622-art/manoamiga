@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualizar Contraseña</title>
+    <link rel="stylesheet" href="../static/act.contraseña.css">
+</head>
+<body>
+    <div class="contenedor-principal">
+        <!-- Ventana 1: Recuperar contraseña -->
+        <div class="contenedor-izquierda" id="ventana-recuperar">
+            <a href="/" class="enlace-volver">&larr; Volver al Inicio</a>
+            <div class="logo-recuperar">
+                <img src="{{ url_for('static', filename='img/Logo1.png') }}" alt="Logo Mano Amiga">
+            </div>
+            <h2>Recuperar Contraseña</h2>
+            <p>Ingresa tu correo para recibir el código de confirmación.</p>
+            <form id="form-recuperar">
+                <label for="email">Correo Electrónico:</label>
+                <input type="email" id="email" name="email" placeholder="correo@example.com" required>
+                <button type="submit" class="boton-enviar">Enviar Código</button>
+                <div id="mensaje-error" style="color:#e74c3c; margin-top:8px;"></div>
+            </form>
+        </div>
+
+        <!-- Ventana 2: Ingresar código -->
+        <div class="contenedor-izquierda" id="ventana-codigo" style="display:none;">
+            <a href="#" class="enlace-volver" onclick="window.location.reload()">&larr; Volver</a>
+            <div class="logo-recuperar">
+                <img src="{{ url_for('static', filename='img/Logo1.png') }}" alt="Logo Mano Amiga">
+            </div>
+            <h2>Ingresa el Código</h2>
+            <p>Revisa tu correo y escribe el código de verificación y tu nueva contraseña.</p>
+            <form id="form-codigo">
+                <label for="codigo">Código de verificación:</label>
+                <input type="text" id="codigo" name="codigo" placeholder="123456" required>
+                <label for="nueva_contrasena">Nueva contraseña:</label>
+                <input type="password" id="nueva_contrasena" name="nueva_contrasena" placeholder="Nueva contraseña" required>
+                <button type="submit" class="boton-enviar">Verificar</button>
+            </form>
+        </div>
+
+        <div class="contenedor-derecha">
+            <h2>¿Olvidaste tu contraseña?</h2>
+            <p>Recupera el acceso a tu cuenta fácilmente.<br>Ingresa tu correo y sigue las instrucciones que te enviaremos.</p>
+            <div class="icono-motivacional">🔒</div>
+        </div>
+    </div>
+
+    <!-- JavaScript embebido -->
+    <script>
+    window.addEventListener('DOMContentLoaded', function() {
+        const params = new URLSearchParams(window.location.search);
+        const email = params.get('email');
+        if (email) {
+            document.getElementById('email').value = decodeURIComponent(email.replace('%40', '@'));
+        }
+
+        document.getElementById('form-recuperar').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const validEmailPattern = /^(?!.*@.*@)([a-zA-Z0-9._%+-]+@(gmail\.com|hotmail\.com|yahoo\.com|outlook\.com|live\.com))$/;
+            const mensaje = document.getElementById('mensaje-error');
+
+            if (!validEmailPattern.test(email)) {
+                mensaje.textContent = 'Por favor, ingresa un correo electrónico válido (Gmail, Hotmail, Yahoo, Outlook, Live).';
+                mensaje.style.color = 'red';
+                return;
+            }
+
+            fetch('/actcontraseña', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: new URLSearchParams({ email })
+            })
+            .then(response => response.json())
+            .then(data => {
+                mensaje.textContent = data.message;
+                mensaje.style.color = data.success ? 'green' : 'red';
+
+                if (data.success) {
+                    document.getElementById('ventana-recuperar').style.display = 'none';
+                    document.getElementById('ventana-codigo').style.display = 'block';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                mensaje.textContent = 'Error inesperado.';
+            });
+        });
+
+        document.getElementById('form-codigo').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const codigo = document.getElementById('codigo').value;
+            const nueva_contrasena = document.getElementById('nueva_contrasena').value;
+            const email = document.getElementById('email').value; // reutiliza el email del primer paso
+            const mensaje = document.getElementById('mensaje-error');
+
+            fetch('/verificar_codigo', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: new URLSearchParams({ email, codigo, nueva_contrasena })
+            })
+            .then(response => response.json())
+            .then(data => {
+                mensaje.textContent = data.message;
+                mensaje.style.color = data.success ? 'green' : 'red';
+
+                if (data.success) {
+                    window.location.href = '/login.html';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                mensaje.textContent = 'Error inesperado.';
+            });
+        });
+    });
+    </script>
+</body>
+</html>

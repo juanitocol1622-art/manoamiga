@@ -1,0 +1,263 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f4f4f4;
+}
+
+.contenedor-principal {
+    display: flex;
+    width: 90%;
+    max-width: 850px;
+    height: 80vh; 
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.contenedor-registro {
+    flex-basis: 50%;
+    background-color: white;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    text-align: center;
+}
+
+.enlace-volver {
+    position: absolute;
+    top: 10px; 
+    left: 10px; 
+    text-decoration: none;
+    color: #555;
+    font-size: 0.75em; 
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.enlace-volver:hover {
+    color: rgb(71, 8, 131); 
+}
+
+.formulario-registro-contenedor {
+    width: 100%;
+    max-width: 300px; 
+}
+
+.logo-registro {
+    width: 70px; 
+    margin-bottom: 5px;
+}
+
+.contenedor-registro h2 {
+    font-size: 1.4em; 
+    color: rgb(2, 2, 78); 
+    margin-bottom: 2px; 
+}
+
+.contenedor-registro p {
+    color: #666;
+    margin-bottom: 8px; /* Espacio reducido */
+    font-size: 0.8em; /* Fuente reducida */
+}
+
+/* Estilos del formulario */
+.formulario {
+    width: 100%;
+}
+
+.grupo-campos {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Flexbox para los campos de nombre y apellido */
+.nombre-apellido-grupo {
+    display: flex;
+    gap: 8px; /* Espacio reducido entre campos */
+    margin-bottom: 10px;
+}
+
+.nombre-apellido-grupo .campo {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.campo {
+    margin-bottom: 10px; /* Espacio ajustado */
+    text-align: left;
+}
+
+.campo label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 3px;
+    color: #444;
+    font-size: 0.75em; /* Fuente ajustada */
+}
+
+.campo input,
+.select-personalizado select {
+    width: 100%;
+    padding: 7px; /* Padding ajustado */
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 0.75em; /* Fuente ajustada */
+    color: #333;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.campo input:focus,
+.select-personalizado select:focus {
+    border-color: rgb(71, 8, 131);
+    outline: none;
+    box-shadow: 0 0 5px rgba(71, 8, 131, 0.5);
+}
+
+.select-personalizado {
+    position: relative;
+}
+
+.select-personalizado select {
+    appearance: none;
+    -webkit-appearance: none;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path fill="rgb(71, 8, 131)" d="M7 10l5 5 5-5z"/></svg>') no-repeat right 7px center; /* Icono ajustado */
+    background-size: 10px;
+    cursor: pointer;
+}
+
+.campo-checkbox {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    color: #666;
+    font-size: 0.75em;
+}
+
+.campo-checkbox input {
+    margin-right: 5px;
+    cursor: pointer;
+}
+
+.boton-registro {
+    width: 100%;
+    padding: 9px; /* Padding ajustado */
+    border: none;
+    border-radius: 5px;
+    background-color: rgb(71, 8, 131); /* Morado */
+    color: white;
+    font-size: 0.85em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.boton-registro:hover {
+    background-color: rgb(2, 2, 78); /* Azul */
+}
+
+/* Estilos para las nuevas opciones */
+.opciones-extra {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 8px;
+    font-size: 0.8em;
+}
+
+.opciones-extra a {
+    color: rgb(2, 2, 78);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.opciones-extra a:hover {
+    color: rgb(71, 8, 131);
+    text-decoration: underline;
+}
+
+/* Contenedor motivacional (derecha) */
+.contenedor-motivacional {
+    flex-basis: 50%;
+    background-color: rgb(2, 2, 78); /* Azul oscuro */
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 15px; /* Padding reducido */
+}
+
+.contenido-motivacional {
+    max-width: 90%;
+}
+
+.contenedor-motivacional h3 {
+    font-size: 1.6em; /* Fuente ajustada */
+    margin-bottom: 8px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.contenedor-motivacional p {
+    font-size: 0.85em; /* Fuente ajustada */
+    line-height: 1.3;
+}
+
+.icono-motivacional {
+    font-size: 2.3em; /* Icono ajustado */
+    margin-top: 12px;
+    animation: bounce 2s infinite;
+}
+
+/* AnimaciÃ³n de rebote */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-7px);
+    }
+    60% {
+        transform: translateY(-3.5px);
+    }
+}
+
+/* Media Queries para responsividad */
+@media (max-width: 900px) {
+    .contenedor-principal {
+        flex-direction: column;
+        height: auto;
+    }
+    .contenedor-registro, .contenedor-motivacional {
+        flex-basis: 100%;
+    }
+    .contenedor-registro {
+        padding: 20px;
+    }
+    .contenedor-motivacional {
+        height: 30vh;
+        order: -1;
+    }
+    .enlace-volver {
+        top: 10px;
+        left: 10px;
+    }
+    .nombre-apellido-grupo {
+        flex-direction: column; /* Apila los campos en mÃ³viles */
+        gap: 0;
+    }
+    .nombre-apellido-grupo .campo {
+        margin-bottom: 15px; /* Espacio para campos apilados */
+    }
+}

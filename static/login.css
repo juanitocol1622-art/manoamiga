@@ -1,0 +1,213 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f4f4f4; 
+}
+
+.contenedor-principal {
+    display: flex;
+    width: 90%;
+    max-width: 850px;
+    height: 80vh; 
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.contenedor-login {
+    flex-basis: 50%;
+    background-color: white;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    text-align: center;
+}
+
+.enlace-volver {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    text-decoration: none;
+    color: #555;
+    font-size: 0.75em;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.enlace-volver:hover {
+    color: rgb(71, 8, 131);
+}
+
+.formulario-login-contenedor {
+    width: 100%;
+    max-width: 300px; 
+}
+
+.logo-login {
+    width: 70px; 
+    margin-bottom: 5px;
+}
+
+.contenedor-login h2 {
+    font-size: 1.3em; 
+    color: rgb(2, 2, 78); 
+    margin-bottom: 2px;
+}
+
+.contenedor-login p {
+    color: #666;
+    margin-bottom: 8px; 
+    font-size: 0.75em; 
+}
+
+.formulario {
+    width: 100%;
+}
+
+.grupo-campos {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+.campo {
+    margin-bottom: 10px; 
+    text-align: left;
+}
+
+.campo label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 3px;
+    color: #444;
+    font-size: 0.75em;
+}
+
+.campo input {
+    width: 100%;
+    padding: 7px; 
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 0.75em; 
+    color: #333;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.campo input:focus {
+    border-color: rgb(71, 8, 131);
+    outline: none;
+    box-shadow: 0 0 5px rgba(71, 8, 131, 0.5);
+}
+
+.enlace-olvido {
+    display: block;
+    text-align: right;
+    font-size: 0.75em;
+    margin-bottom: 10px; 
+    color: rgb(2, 2, 78);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.enlace-olvido:hover {
+    color: rgb(71, 8, 131);
+    text-decoration: underline;
+}
+
+.boton-ingresar {
+    width: 100%;
+    padding: 9px; 
+    border: none;
+    border-radius: 5px;
+    background-color: rgb(71, 8, 131); 
+    color: white;
+    font-size: 0.85em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.boton-ingresar:hover {
+    background-color: rgb(2, 2, 78); 
+}
+
+.contenedor-motivacional {
+    flex-basis: 50%;
+    background-color: rgb(2, 2, 78); 
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 15px; 
+}
+
+.contenido-motivacional {
+    max-width: 90%;
+}
+
+.contenedor-motivacional h3 {
+    font-size: 1.6em;
+    margin-bottom: 8px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.contenedor-motivacional p {
+    font-size: 0.85em;
+    line-height: 1.3;
+}
+
+.icono-motivacional {
+    font-size: 2.3em;
+    margin-top: 12px;
+    animation: bounce 2s infinite;
+}
+
+#rol{
+    border: none;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-7px);
+    }
+    60% {
+        transform: translateY(-3.5px);
+    }
+}
+
+@media (max-width: 900px) {
+    .contenedor-principal {
+        flex-direction: column;
+        height: auto;
+    }
+    .contenedor-login, .contenedor-motivacional {
+        flex-basis: 100%;
+    }
+    .contenedor-login {
+        padding: 20px;
+    }
+    .contenedor-motivacional {
+        height: 30vh;
+        order: -1;
+    }
+    .enlace-volver {
+        top: 10px;
+        left: 10px;
+    }
+}
